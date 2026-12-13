@@ -4,12 +4,19 @@
    ========================================= */
 
 :root {
-  --page-width: 920px;
-  --text: #333333;
-  --muted: #777777;
-  --border: #e8e8e8;
+  /* Same column as aadityadar.com: full width on small screens, 2/3 of the window on desktop */
+  --page-width: calc(100% - 32px);
+  --text: #000000;
+  --muted: #6c757d;
+  --border: #dee2e6;
   --background: #ffffff;
-  --link: #444444;
+  --link: #212529;
+}
+
+@media (min-width: 992px) {
+  :root {
+    --page-width: calc(66.6667% - 32px);
+  }
 }
 
 *,
@@ -34,21 +41,21 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
     Helvetica, Arial, sans-serif;
   font-size: 16px;
-  line-height: 1.7;
+  line-height: 1.5;
 }
 
 /* HEADER */
 
 .site-header {
   position: relative;
-  width: calc(100% - 48px);
-  max-width: var(--page-width);
-  margin: 42px auto 0;
-  padding: 0 0 17px;
+  width: var(--page-width);
+  min-height: 77px;
+  margin: 48px auto 0;
+  padding: 0 0 16px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 25px;
+  gap: 24px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -58,17 +65,16 @@ body {
 }
 
 .site-name a {
-  color: var(--text);
+  color: var(--link);
   text-decoration: none;
-  font-size: 23px;
-  font-weight: 600;
-  letter-spacing: -0.6px;
-  line-height: 1.3;
+  font-size: min(calc(1.275rem + 0.3vw), 24px);
+  font-weight: 700;
+  line-height: 1.5;
 }
 
 .site-name a:hover {
   text-decoration: none;
-  color: var(--text);
+  color: var(--link);
 }
 
 .site-subtitle {
@@ -84,20 +90,21 @@ body {
   align-items: center;
   justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 21px;
+  gap: 16px;
   padding: 0;
 }
 
 .navigation a {
-  color: var(--text);
-  font-size: 14px;
+  padding: 8px 0;
+  color: var(--link);
+  font-size: 16px;
   font-weight: 400;
   text-decoration: none;
   white-space: nowrap;
 }
 
 .navigation a:hover {
-  color: var(--text);
+  color: var(--link);
   opacity: 0.6;
   text-decoration: none;
 }
@@ -105,19 +112,17 @@ body {
 /* MAIN CONTENT */
 
 .main-content {
-  width: calc(100% - 48px);
-  max-width: var(--page-width);
-  margin: 48px auto 75px;
+  width: var(--page-width);
+  margin: 48px auto 0;
   padding: 0;
-  flex: 1 0 auto;
+  flex: 0 0 auto;
 }
 
 .main-content h1 {
-  margin: 0 0 24px;
-  font-size: 32px;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.7px;
+  margin: 0 0 16px;
+  font-size: min(calc(1.3rem + 0.6vw), 28px);
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .main-content h2 {
@@ -128,36 +133,48 @@ body {
 }
 
 .main-content h3 {
-  margin: 0 0 16px;
-  font-size: 25px;
-  font-weight: 600;
-  line-height: 1.35;
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* Home page headings are larger than inner-page headings, as on the reference */
+.main-content .about-section h3,
+.main-content .updates-section h3 {
+  font-size: min(calc(1.3rem + 0.6vw), 28px);
+  font-weight: 700;
+}
+
+.main-content p + h3,
+.main-content ul + h3 {
+  margin-top: 32px;
 }
 
 .main-content h4 {
-  margin: 27px 0 10px;
-  font-size: 18px;
-  font-weight: 600;
+  margin: 24px 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .main-content p {
-  margin: 0 0 21px;
+  margin: 0 0 16px;
 }
 
 .main-content ul,
 .main-content ol {
-  padding-left: 25px;
-  margin: 0 0 25px;
+  padding-left: 32px;
+  margin: 0 0 16px;
 }
 
 .main-content li {
-  margin-bottom: 7px;
+  margin-bottom: 0;
 }
 
 .main-content a {
   color: var(--link);
   text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .main-content a:hover {
@@ -175,31 +192,19 @@ body {
 
 .about-section {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  column-gap: 55px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 48px;
   align-items: start;
 }
 
-.about-text {
-  max-width: 540px;
-}
-
-.about-text p {
-  margin-bottom: 21px;
-}
-
-.about-text p:first-of-type {
-  margin-bottom: 24px;
-}
-
 .about-text strong {
-  font-weight: 650;
+  font-weight: 700;
 }
 
 .about-photo {
   width: 100%;
-  max-width: 330px;
-  margin: 4px auto 0;
+  max-width: 320px;
+  margin: 42px 0 0;
   padding: 0;
 }
 
@@ -213,7 +218,9 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  object-fit: contain;
+  aspect-ratio: 320 / 300;
+  object-fit: cover;
+  object-position: 25% center;
 }
 
 .image-credit {
@@ -231,15 +238,22 @@ body {
 /* UPDATES */
 
 .updates-section {
-  margin-top: 43px;
-  padding-top: 25px;
-  border-top: 1px solid var(--border);
+  margin-top: 48px;
 }
 
 .updates-section h3 {
-  margin-bottom: 24px;
+  margin-bottom: 48px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
 }
 
+.updates-list ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.updates-list li,
 .updates-list p {
   margin-bottom: 16px;
 }
@@ -268,19 +282,27 @@ body {
 /* FOOTER */
 
 .site-footer {
-  width: calc(100% - 48px);
-  max-width: var(--page-width);
-  margin: auto auto 0;
-  padding: 22px 0;
-  display: flex;
-  justify-content: space-between;
+  width: var(--page-width);
+  margin: 48px auto;
+  padding: 48px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
   align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
   border-top: 1px solid var(--border);
   color: var(--muted);
   font-size: 13px;
-  text-align: left;
+}
+
+.footer-social {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.footer-social a {
+  display: inline-flex;
+  color: var(--link);
 }
 
 .site-footer > p {
@@ -433,6 +455,7 @@ body.dark-mode small,
 body.dark-mode .site-name a,
 body.dark-mode .navigation a,
 body.dark-mode .main-content a,
+body.dark-mode .footer-social a,
 body.dark-mode .site-footer,
 body.dark-mode .site-subtitle {
   color: #eeeeee !important;
@@ -440,12 +463,16 @@ body.dark-mode .site-subtitle {
 
 body.dark-mode .site-header,
 body.dark-mode .site-footer,
-body.dark-mode .updates-section {
+body.dark-mode .updates-section h3 {
   border-color: #383838 !important;
 }
 
 body.dark-mode .image-credit {
   color: #aaaaaa;
+}
+
+body.dark-mode #site-search-toggle {
+  color: #eeeeee;
 }
 
 body.dark-mode #theme-toggle {
@@ -483,117 +510,59 @@ body.dark-mode img {
   background: transparent;
 }
 
-/* TABLET */
+/* MOBILE (same breakpoint as the reference: stacked header and columns) */
 
-@media (max-width: 800px) {
+@media (max-width: 767.98px) {
   .site-header {
-    width: calc(100% - 40px);
-    margin-top: 30px;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 15px;
-  }
-
-  .site-header .site-name {
-    margin-right: auto;
+    min-height: 0;
+    margin-top: 16px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
   }
 
   .navigation {
-    justify-content: flex-start;
-    gap: 16px;
-  }
-
-  .main-content {
-    width: calc(100% - 40px);
-    margin-top: 38px;
+    justify-content: center;
+    row-gap: 0;
   }
 
   .about-section {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 28px;
-  }
-
-  .about-text {
-    max-width: 100%;
+    row-gap: 24px;
   }
 
   .about-photo {
-    max-width: 340px;
-    margin-left: 0;
-  }
-
-  .updates-section {
-    margin-top: 38px;
-  }
-
-  .site-footer {
-    width: calc(100% - 40px);
+    margin-top: 0;
   }
 
   #site-search-panel {
-    right: 0;
+    width: min(420px, calc(100vw - 32px));
   }
 }
 
-/* MOBILE */
-
-@media (max-width: 520px) {
-  body {
-    font-size: 15px;
-    line-height: 1.7;
-  }
-
-  .site-header {
-    width: calc(100% - 36px);
-    margin-top: 24px;
-    padding-bottom: 14px;
-    gap: 13px;
-  }
-
-  .site-name a {
-    font-size: 21px;
-  }
-
+@media (min-width: 768px) and (max-width: 1099.98px) {
   .navigation {
-    width: 100%;
-    justify-content: flex-start;
-    gap: 14px;
+    column-gap: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .navigation {
+    column-gap: 8px;
   }
 
   .navigation a {
-    font-size: 13px;
+    font-size: 14px;
   }
 
-  .main-content {
-    width: calc(100% - 36px);
-    margin-top: 30px;
-    margin-bottom: 50px;
+  #site-search-toggle {
+    width: 26px;
+    height: 26px;
   }
 
-  .main-content h1 {
-    font-size: 28px;
-  }
-
-  .main-content h2,
-  .main-content h3 {
-    font-size: 23px;
-  }
-
-  .about-photo {
-    max-width: 310px;
-  }
-
-  .updates-section {
-    margin-top: 32px;
-    padding-top: 20px;
-  }
-
-  .site-footer {
-    width: calc(100% - 36px);
-    padding: 19px 0;
-  }
-
-  #site-search-panel {
-    width: min(420px, calc(100vw - 36px));
+  #theme-toggle {
+    width: 26px !important;
+    height: 26px !important;
+    min-width: 26px !important;
   }
 }
